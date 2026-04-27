@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% comment %} 
+  This template is used to create a new post.
+  It is only accessible to authenticated users who are staff members.
+  It extends the "layout.html" template.
+{% endcomment %}
+
+{% load static %}
+{% block title %}Créer un post{% endblock %}
+{% block is_active_create_post %}active{% endblock %}
+
+{% block content %}
+  <h1>Créer un post</h1>
+
+{% if user.is_authenticated and user.is_staff %}
+  <form action="{% url 'intranet:posts:create' %}" class="form-create-post" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="submit" value="Créer un post">
+    
+  {% if error %}
+    <p>{{ error }}</p>
+    {% endif %}
+    <div class="slug-error"></div>
+  </form>
+{% else %}
+  <p>Vous n'avez pas les droits pour créer un post.</p>
+{% endif %}
+
+{% endblock %}

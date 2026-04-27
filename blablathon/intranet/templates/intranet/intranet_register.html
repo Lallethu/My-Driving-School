@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% comment %} 
+  This template is used to display the "Register" page of the intranet.
+  It is a simple page that displays a registration form.
+  It is accessible to all users, including guests.
+  It extends the "layout.html" template.
+{% endcomment %}
+
+{% block title %}S'inscrire{% endblock %}
+{% block is_active_intranet_register %}active{% endblock %}
+
+{% block content %}
+<h1>S'inscrire</h1>
+
+  {% if form %}
+  <form action="{% url 'intranet:intranet_register' %}" class="form-register" method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="submit" value="Envoyer la demande">
+    
+    {% if user.is_authenticated %}
+      <p>Vous êtes connecté en tant que {{ user.username }}.</p>
+      <a href="{% url 'intranet:intranet_logout' %}">Se déconnecter</a>
+    {% else %}
+    <p>Vous avez déjà un compte ? </br> <a href="{% url 'intranet:intranet_login' %}">Connectez-vous!</a></p>
+    {% endif %}
+  </form>
+  &nbsp;
+{% endif %}
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+{% comment %} 
+  This template is used to display the "Planning" page of connected user.
+  It is a simple page that displays a table of the user's appointments.
+  It is only accessible to his bound user.
+{% endcomment %}
+
+{% block title %}Planning{% endblock %}
+{% block is_active_intranet_planning %}active{% endblock %}
+
+{% block content %}
+  <h1>Voici votre planning (recapitulatif des rendez-vous) :</h1>
+
+  {% if user.is_authenticated %}
+
+  <div class="planning">
+    <h2> Voici votre planning pour les prochains RDV, {{ user}} !</h2>
+    {{table|safe}}
+  </div>
+    {% else %}
+    <p>Vous n'êtes pas connecté.</p>
+  {% endif %}
+{% endblock %}

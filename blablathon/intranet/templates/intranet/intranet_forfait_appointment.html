@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+
+{% comment %} 
+  This template is used to display the "Forfait" page of the intranet.
+  It is a simple page that displays a form to request a new forfait.
+  It is only accessible to the students to ask the secretaries a new forfait.
+  It extends the "layout.html" template.
+{% endcomment %}
+
+{% block title %}RDV forfait{% endblock %}
+{% block is_active_intranet_forfait_appointment %}active{% endblock %}
+
+{% block content %}
+  <h1>Formulaire de demande de renouvelement de forfait</h1>
+
+  {% if errors %}
+    <ul>
+      {% for error in errors %}
+        <li>{{ error }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% if user.is_authenticated %}
+  <form class="form-appoint-forfait" method="post" action="{% url 'intranet:intranet_forfait_appointment' %}">
+    {% csrf_token %}
+
+    <label for="secretary_id">Sélectionnez une secrétaire</label>
+    {{select_secretary_html|safe}}
+    <label for="forfait_id">Sélectionnez un forfait</label>
+    {{select_forfait_html|safe}}
+    
+    
+    {{ form.as_p }}
+    
+    <input type="submit" value="Valider">
+  </form>
+  {% else %}
+  <p>Vous n'êtes pas connecté.</p>
+  {% endif %}
+  <p class="muted">Vous pouvez renouveler votre forfait que si votre forfait actuel est épuisé !</br>
+  On ne rembourse toujours pas💸💵 ...</p>
+
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+
+{% comment %} 
+  This template is used to display the "Lesson appointment" page of the intranet.
+  It is a simple page that displays a form to request a new lesson.
+  It is only accessible to the students to ask the instructors a new lesson.
+  It extends the "layout.html" template.
+{% endcomment %}
+
+{% block title %}RDV leçon{% endblock %}
+{% block is_active_intranet_lesson_appointment %}active{% endblock %}
+
+{% block content %}
+  <h1>Formulaire de demande de RDV pour une leçon avec un instructeur</h1>
+
+  {% if errors %}
+    <ul>
+      {% for error in errors %}
+        <li>{{ error }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% if user.is_authenticated %}
+  <form class="form-appoint-lesson" method="post" action="{% url 'intranet:intranet_lesson_appointment' %}">
+    {% csrf_token %}
+    <label for="instructor_id">Instructeur :</label>
+    {{select_instructor_html|safe}}
+    {{ form.as_p }}
+    <input type="submit" value="Valider">
+  </form>
+
+  <p class="muted"><i>Vous pouvez demander un RDV pour une leçon si vous avez un forfait actif !</br>
+    Vos heures ne seront jamais remboursées si vous annulez ou si un accident survient.</i></p>
+
+    {% else %}
+    <p>Vous n'êtes pas connecté.</p>
+    {% endif %}
+{% endblock %}

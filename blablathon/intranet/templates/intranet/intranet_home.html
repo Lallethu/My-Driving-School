@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+
+{% comment %} 
+  This template is used to display the "Home" page of the intranet (NOT the landing page).
+  It is a simple page that greets the student (and/or staff) and shows the lastest posts.
+  It is accessible to all users, including guests.
+  It extends the "layout.html" template.
+{% endcomment %}
+
+{% block title %}Intranet{% endblock %}
+{% block is_active_intranet_home %}active{% endblock%} 
+
+{% block content %}
+  <h1>
+    Bienvenue sur l'intranet de Blablathon {% if user	%}<strong>{{user.username}}</strong>{% endif %}
+  </h1>
+{% if posts %}
+  <div class="posts intra-home">
+    <div>
+      <h2>Les derniers posts :</h2>
+    </div>
+
+    {% if error %}
+      {% for error in errors %}{% endfor %}
+    {% endif %}
+
+    {% for post in posts %}
+    <div class="card">
+      <a href="{% url 'intranet:posts:single' post.slug %}"
+        >{{ post.title }}
+        <img class="post-img" src="{{ post.banner.url }}" alt="{{ post.title }}" />
+      </a>
+    </div>
+    {% endfor %}
+    <div>
+      <p>Voir tous les posts : <a href="{% url 'intranet:posts:posts_list' %}">ici</a></p>
+    </div>
+  </div>
+{% endif %}
+
+{% endblock %}

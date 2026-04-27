@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+
+{% comment %} 
+  This template is used to display the "Students" page of the intranet.
+  It is a simple page that displays a list of students.
+  It is only accessible to the secretaries.
+  It extends the "layout.html" template.
+{% endcomment %}
+
+{% block title %}Liste des étudiants inscrits{% endblock %}
+{% block is_active_intranet_students %}active{% endblock %}
+
+{% block content %}
+  <h1>Voici la liste des étudiants inscrits :</h1>
+
+  {% if user.is_authenticated %}
+  <table>
+    <tr>
+      <th>Nom</th>
+      <th>Adresse</th>
+      <th>Ville</th>
+      <th>Code postal</th>
+      <th>Pays</th>
+      <th>Date de naissance</th>
+      <th>Statut</th>
+      <th>Details</th>
+    </tr>
+    {% for student in students %}
+    <tr>
+      <td>{{ student.profile.user.username }}</td>
+      <td>{{ student.profile.address }}</td>
+      <td>{{ student.profile.city }}</td>
+      <td>{{ student.profile.postal_code }}</td>
+      <td>{{ student.profile.country }}</td>
+      <td>{{ student.profile.birth_date }}</td>
+      <td>
+        {% if student.is_accepted %}accepté(e)
+        {% elif student.is_rejected %}refusé(e)
+        {% else %}en attente
+        {% endif %}
+      </td>
+      <td><a href="{% url 'intranet:intranet_single_student' student.id %}">voir</a></td>
+    {% comment %} <p>{{ student.profile.user.username }}
+      
+      {% if student.is_accepted %}: deja accepté(e)
+      {% elif student.is_rejected %}: refusé(e)
+      {% else %}: en attente
+      {% endif %}
+    </p>
+    
+    <p>details : <a href="{% url 'intranet:intranet_single_student' student.id %}">voir</a></p> {% endcomment %}
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>Vous n'êtes pas connecté.</p>
+{% endif %}
+{% endblock %}

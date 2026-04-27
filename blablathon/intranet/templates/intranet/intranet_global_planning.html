@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+
+{% comment %}  {% endcomment %}
+
+
+{% block title %}Planning global{% endblock %}
+
+{% block content %}
+    <h1>Planning global</h1>
+    <p>Voici le planning global des rendez-vous :</p>
+    {{ table_appointments_html|safe }}
+{% endblock %}

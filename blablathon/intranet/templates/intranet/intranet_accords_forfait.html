@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+
+{% comment %} 
+  This template is used to display the "Accès demandes forfait" page of the intranet.
+  It is a simple page that displays a form to access the forfait demands.
+  It is only accessible to the staff.
+  It extends the "layout.html" template.
+{% endcomment %}
+
+{% block title %}Accès demandes forfait{% endblock %}
+{% block is_active_intranet_accords_forfait %}active{% endblock %}
+
+{% block content %}
+  <h1>Veuillez choisir un étudiant à traiter</h1>
+  <form action="{% url 'intranet:intranet_accords_forfait' %}" class="form-accord-forfait" method="POST">
+    {% csrf_token %}
+    {{table_appointments_html|safe}}
+  </form>
+
+  {% if errors %}
+    <ul>
+      {% for error in errors %}
+        <li>{{ error }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+{% endblock %}

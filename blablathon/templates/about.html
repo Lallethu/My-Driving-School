@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+
+{% comment %} 
+  This template is used to display the "About" page of the intranet.
+  It is a simple page that explains the purpose of the intranet and its features.
+  It is accessible to all users, including guests.
+  It extends the "layout.html" template.
+{% endcomment %}
+
+{% load static %}
+{% block title %}À propos{% endblock %}
+{% block is_active_about %}active{% endblock %}
+
+{% block content %}
+  <h1>À propos de l'intranet</h1>
+  
+  <div class="about">
+    <article class="article-about">
+      <section>
+        <h2>Qu'est-ce que l'intranet ?</h2>
+        <img src="{% static 'images/brain-working.jpg' %}" alt="Un clavier et un cerveau vue de haut" class="img-contact">
+        <p>L'intranet est un outil de gestion des leçons de conduite, élèves, moniteurs et secrétaire de l'auto-école.</p>
+      </section>
+
+      <section>
+        <h2>À qui s'adresse l'intranet ?</h2>
+        <p>L'intranet est au service des élèves, des instructeurs et des secrétaires de l'auto-école.</p>
+      </section>
+
+      <section>
+        <h2>Quelles sont les fonctionnalités de l'intranet ?</h2>
+        <img src="{% static 'images/features.jpg' %}" alt="Modélisation graphique du mot fonctionnalités" class="img-contact">
+
+        <p>L'intranet permet aux élèves de consulter leur emploi du temps, les moniteurs qui leur sont affectés, leurs quotas (les heures de leçons qu'il leur reste et le nombre total d'heures passées).</p>
+        <p>L'intranet permet aux moniteurs de consulter (et modifier) leur emploi du temps et les élèves qui leur sont affectés.</p>
+      </section>
+
+      <section>
+        <h2>Comment accéder à l'intranet ?</h2>
+        <p>Les élèves créer leur compte <a href="{% url 'intranet:intranet_register' %}">ici</a>. Et une secrétaire leur donnera accès à l'intranet, dès que possible !</p>
+      </section>
+      <section>
+        <h2>Comment utiliser l'intranet ?</h2>
+        <img src="{% static 'images/how-to.jpg' %}" alt="Travailleur heureux cle montrant pouces vers haut" class="img-contact">
+        <p>Une fois connecté, les élèves peuvent consulter leur emploi du temps en se rendant sur la page <a href="{% url 'intranet:intranet_planning' %}">Planning</a> (biensur à condition que la secrétaire leur ait donné accès à l'intranet 😁).</p>
+      </section>
+
+      <section>
+        <h2>Comment contacter l'auto-école ?</h2>
+        <img src="{% static 'images/contact.jpg' %}" alt="Image de contact" class="img-contact">
+        {% comment %} <a href="{% url 'intranet:intranet_ask_appointment' %}" {% endcomment %}
+        <p>Vous pouvez contacter l'auto-école grâce à une prise de rendez-vous.</p>
+      </section>
+    </article>
+  </div>
+{% endblock %}

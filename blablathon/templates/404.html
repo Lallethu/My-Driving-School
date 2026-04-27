@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+
+{% comment %} 
+  This template is used to display the "404" page of the site.
+  It is a simple page that displays a 404 error message.
+  It is accessible to all users, including guests.
+  It extends the "layout.html" template.
+{% endcomment %}
+
+{% load static %}
+{% block title %}Page non trouvée{% endblock %}
+
+{% block content %}
+  <h1>Page non trouvée</h1>
+
+  <div class="alert alert-danger">
+    <p>La page que vous cherchez n'existe pas.</p>
+    <p>Vous pouvez retourner à l'<a href="/">accueil</a>.</p>
+  </div>
+
+  <img src="{% static 'images/404.png' %}" alt="404" class="img-responsive center-block">
+{% endblock %}

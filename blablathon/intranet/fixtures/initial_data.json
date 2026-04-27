@@ -1,0 +1,122 @@
+[
+  {
+    "model": "auth.user",
+    "pk": 1,
+    "fields": {
+      "username": "student1",
+      "password": "pbkdf2_sha256$260000$gCwEo0ZrIMliD8aG2oPbJu$gONnOdFJsP1zQV6zE0I6jTbTzEumXIsVV0gQLFiBIfk=",
+      "is_superuser": false,
+      "first_name": "John",
+      "last_name": "Doe",
+      "email": "student1@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2024-05-27T12:34:56.789Z"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 2,
+    "fields": {
+      "username": "instructor1",
+      "password": "pbkdf2_sha256$260000$gCwEo0ZrIMliD8aG2oPbJu$gONnOdFJsP1zQV6zE0I6jTbTzEumXIsVV0gQLFiBIfk=",
+      "is_superuser": false,
+      "first_name": "Jane",
+      "last_name": "Smith",
+      "email": "instructor1@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2024-05-27T12:34:56.789Z"
+    }
+  },
+  {
+    "model": "intranet.profile",
+    "pk": 1,
+    "fields": {
+      "user": 1,
+      "phone": "1234567890",
+      "address": "123 Student St",
+      "city": "Studentville",
+      "postal_code": "12345",
+      "country": "Countryland",
+      "birth_date": "2000-01-01",
+      "is_student": true,
+      "is_instructor": false,
+      "is_secretary": false,
+      "is_admin": false
+    }
+  },
+  {
+    "model": "intranet.profile",
+    "pk": 2,
+    "fields": {
+      "user": 2,
+      "phone": "0987654321",
+      "address": "456 Instructor Ave",
+      "city": "Teachertown",
+      "postal_code": "54321",
+      "country": "Countryland",
+      "birth_date": "1980-05-05",
+      "is_student": false,
+      "is_instructor": true,
+      "is_secretary": false,
+      "is_admin": false
+    }
+  },
+  {
+    "model": "intranet.forfait",
+    "pk": 1,
+    "fields": {
+      "name": "Basic Package",
+      "price": "99.99",
+      "number_of_hours": 10,
+      "description": "Basic package for new students"
+    }
+  },
+  {
+    "model": "intranet.student",
+    "pk": 1,
+    "fields": {
+      "profile": 1,
+      "forfait": 1,
+      "hours_left": 10,
+      "total_hours": 10,
+      "is_accepted": true,
+      "is_rejected": false
+    }
+  },
+  {
+    "model": "intranet.instructor",
+    "pk": 1,
+    "fields": {
+      "profile": 2
+    }
+  },
+  {
+    "model": "intranet.appointment",
+    "pk": 1,
+    "fields": {
+      "name": "Math Tutoring",
+      "start_date": "2024-06-01T10:00:00Z",
+      "end_date": "2024-06-01T11:00:00Z",
+      "is_accepted": false,
+      "is_rejected": false
+    }
+  },
+  {
+    "model": "intranet.appointmentstudent",
+    "pk": 1,
+    "fields": {
+      "student": 1,
+      "appointment": 1
+    }
+  },
+  {
+    "model": "intranet.appointmentinstructor",
+    "pk": 1,
+    "fields": {
+      "instructor": 1,
+      "appointment": 1
+    }
+  }
+]

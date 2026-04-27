@@ -1,0 +1,78 @@
+{% extends "layout.html" %}
+
+{% comment %} 
+  This template is used to display the "Profile" page of connected user.
+  It is a simple page that displays the user's profile.
+  It is only accessible to his bound user.
+  It extends the "layout.html" template.
+{% endcomment %}
+
+{% block title %}Profil de {{ student }}{% endblock %}
+{% block is_active_intranet_profile %}active{% endblock %}
+
+{% block content %}
+  <h1>Vous voici sur votre profil, <strong><u>{{ student }}</u></strong></h1>
+
+  <div class="profile">
+    <table style="width:100%">
+      <tr>
+        <th>Adresse</th>
+        <th>Ville</th>
+        <th>Code postal</th>
+        <th>Pays</th>
+        <th>Date de naissance</th>
+      </tr>
+      <tr>
+        <td>{{ student.profile.address }}</td>
+        <td>{{ student.profile.city }}</td>
+        <td>{{ student.profile.postal_code }}</td>
+        <td>{{ student.profile.country }}</td>
+        <td>{{ student.profile.birth_date }}</td>
+      </tr>
+    </table>
+    {% if student.forfait %}
+		<p>Vous avez opté pour le forfait <strong>{{ student.forfait }}</strong> - à un prix de {{ student.forfait.price }}€</br><i class="muted">gros rat</i></p>
+		
+		<p>Le forfait à un total de {{ student.forfait.number_of_hours }} heures - il vous reste {{ student.hours_left }} heures de leçon possible</p>
+		{% if student.total_hours <= 0 %}
+		<p>Pas d'heure de faite pour l'instant... (vous avez dépassé les bornes)</p>
+		{% else %}
+		<p>Vous avez déjà fait {{ student.total_hours }} heures de cours</p>
+		<progress value="{{ progress_percent }}" max="100">{{ progress_percent }}%</progress>
+		{% endif %}
+		{% else %}
+		<div>
+			<p>
+				il semblerait que vous n'ayez encore aucun forfaits actif ?
+			</p>
+			faite dont une demande de recharge a une <a href="{% url 'intranet:intranet_forfait_appointment' %}">secretaire </a>
+		</div>
+  	{% endif %}
+  
+  {% if not student.is_accepted %}
+  <p>Votre demande d'acceptation est en attente</p>
+  {% endif %}
+  
+  {% if student.waiting_forfait_after_demand %}
+  <div class="card">
+    <h2>Forfait en attente</h2>
+    
+    <p>Vous avez demandé un nouveau forfait, il est en attente de validation.</p>
+    <table>
+      <tr>
+        <th>Forfait</th>
+        <th>Prix</th>
+        <th>Temps de formation</th>
+        <th>Description</th>
+      </tr>
+      <tr>
+        <td>{{ student.waiting_forfait_after_demand }}</td>
+        <td>{{ student.waiting_forfait_after_demand.price }}€</td>
+        <td>{{ student.waiting_forfait_after_demand.number_of_hours }}h</td>
+        <td>{{ student.waiting_forfait_after_demand.description }}</td>
+      </tr>
+    </table>
+  </div>
+  {% endif %}
+</div>
+  {% endblock %}

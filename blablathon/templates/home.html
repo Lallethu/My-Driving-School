@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+
+{% comment %} 
+  This template is used to display the "Home" page of the site (the landing page).
+  It is a simple page that greets the user and shows a brief description of the intranet (since the "About" will do that in more details).
+  It is accessible to all users, including guests.
+  It extends the "layout.html" template.
+{% endcomment %}
+
+{% load static %}
+{% block title %}Accueil{% endblock %}
+{% block is_active_home %}active{% endblock %}
+
+{% block banner %}
+  <div class="banner">
+    <img src="{% static 'images/banner-home.jpg' %}" alt="Bannière de Blablathon" />
+  </div>
+{% endblock %}
+
+{% block content %}
+<h1>Bienvenue sur Blablathon</h1>
+
+<div class="home">
+  <article class="article-home greeting">
+    <section>
+        <h2>Mains sur le volant, 10h10, en avant !</h2>
+        <p>Ce site est l'intranet de l'auto-école "Blablathon".</p>
+        <p>Il permet aux élèves, aux moniteurs et aux secrétaires de l'auto-école de </br>gérer, prendre et vendre, des leçons de conduite.</p>
+      </section>
+      
+      <section>
+        <h2>Venez apprendre à conduire avec nous</h2>
+        <img src="{% static 'images/driving-is-cool.jpg' %}" alt="Image de conduite" class="img-home">
+      </section>
+    </article>
+  </div>
+{% endblock %}

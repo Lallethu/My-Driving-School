@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+
+{% block title %}Posts{% endblock %}
+
+{% block content %}
+<h1>
+	Sur l'intranet de Blablathon même sans compte, vous pouvez lire les posts !
+</h1>
+
+<div class="posts">
+  <p>Chaque post est un article écrit par l'un des membres de l'équipe.</p>
+  {% if posts %}
+    {% for post in posts %}
+	<div class="card">
+		<a href="{% url 'intranet:posts:single' post.slug %}">
+			{{post.title}}
+			<img class="post-img" src="{{post.banner.url}}" alt="{{post.title}}" />
+		</a>
+	</div>
+	{% endfor %}
+  {% else %}
+	<p>Il n'y a pas encore de post.</p>
+	{% endif %}
+  <p>
+    N'hésitez pas à <a href="{% url 'intranet:intranet_login' %}">vous connecter</a> participer à la vie de l'intranet.
+  </p>
+</div>
+
+{% endblock %}

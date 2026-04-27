@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+
+{% block is_active_intranet_instructors %}active{% endblock %}
+
+{% block content %}
+<h1>Voici la liste des instructeurs :</h1>
+
+{% if user.is_authenticated %}
+<table>
+  <tr>
+    <th>Nom</th>
+    <th>Adresse</th>
+    <th>Ville</th>
+    <th>Code postal</th>
+    <th>Pays</th>
+    <th>Date de naissance</th>
+    <th>Details</th>
+  </tr>
+  {% for instructor in instructors %}
+  <tr>
+    <td>{{ instructor.profile.user.username }}</td>
+    <td>{{ instructor.profile.address }}</td>
+    <td>{{ instructor.profile.city }}</td>
+    <td>{{ instructor.profile.postal_code }}</td>
+    <td>{{ instructor.profile.country }}</td>
+    <td>{{ instructor.profile.birth_date }}</td>
+    <td><a href="{% url 'intranet:intranet_single_instructor' instructor.id %}">voir</a></td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% else %}
+
+<p>Vous n'êtes pas connecté.</p>
+{% endif %}
+
+{% endblock %}

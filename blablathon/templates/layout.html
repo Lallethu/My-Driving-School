@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+
+{% comment %} 
+  This is the main layout template for the Blablathon intranet.
+  It is used as a base template for all other templates.
+  It contains the header, footer, and main content area.
+  It also includes the CSS and JavaScript files.
+{% endcomment %}
+
+{% load static %}
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="description" content="Blablathon est une école de conduite pour les développeurs web, c'est un intra-net ils faut donc déjà avoir un compte pour y accéder." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blablathon - {% block title %}{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+  <link rel="shortcut icon" type="image/png" href="{% static 'images/favicon.ico' %}" />
+</head>
+<body>
+  <header>
+    <h1><a href="/" title="Retour à l'accueil" aria-label="Retour à l'accueil">Blablathon</a></h1>
+    <nav id="burger">
+      <div></div>
+      <div></div>
+      <div></div>
+    </nav>
+    <nav id="main">
+      <ul>
+        <li><a href="/" class="{% block is_active_home %}{% endblock %}">Accueil</a></li>
+        <li><a href="/about/" class="{% block is_active_about %}{% endblock %}">À propos</a></li>
+        <li><a href="{% url 'intranet:intranet_home' %}" class="{% block is_active_intranet_home %}{% endblock %}">Intranet</a></li>
+        {% if user.is_authenticated %}
+          <li><a href="{% url 'intranet:intranet_logout' %}" id="logout" class="{% block is_active_intranet_logout %}{% endblock %}">Se déconnecter</a></li>
+          {% if user.is_staff %}
+              <li><a href="{% url 'intranet:posts:create' %}" class="{% block is_active_create_post %}{% endblock %}">Créer un post</a></li>
+              <li><a href="/admin/" class="{% block is_active_admin %}{% endblock %}">Admin</a></li>
+              <li><a href="{% url 'intranet:intranet_instructors' %}" class="{% block is_active_intranet_instructors %}{% endblock %}">Moniteurs</a></li>
+              <li><a href="{% url 'intranet:intranet_students' %}" class="{% block is_active_intranet_students %}{% endblock %}">Étudiants</a></li>
+              <li><a href="{% url 'intranet:intranet_accords_forfait' %}" class="{% block is_active_intranet_accords_forfait %}{% endblock %}">Accorder un rendez-vous (forfait)</a></li>
+              <li><a href="{% url 'intranet:intranet_accords_lesson' %}" class="{% block is_active_intranet_accords_lesson %}{% endblock %}">Accorder un rendez-vous (leçon)</a></li>
+          {% endif %}
+          {% if not user.is_staff %}
+            <li><a href="{% url 'intranet:intranet_profile' %}" class="{% block is_active_intranet_profile %}{% endblock %}">Profil</a></li>
+            <li><a href="{% url 'intranet:intranet_lesson_appointment' %}" class="{% block is_active_intranet_lesson_appointment %}{% endblock %}">Demande de leçon</a></li>
+            <li><a href="{% url 'intranet:intranet_forfait_appointment' %}" class="{% block is_active_intranet_forfait_appointment %}{% endblock %}">Renouvellement de forfait</a></li>
+          {% endif %}
+          <li><a href="{% url 'intranet:intranet_planning' %}" class="{% block is_active_intranet_planning %}{% endblock %}">Planning</a></li>
+        {% else %}
+          <li><a href="{% url 'intranet:intranet_login' %}" class="{% block is_active_intranet_login %}{% endblock %}">Se connecter</a></li>
+          <li><a href="{% url 'intranet:intranet_register' %}" class="{% block is_active_intranet_register %}{% endblock %}">Demande d'inscription</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </header>
+  {% block banner %}{% endblock %}
+  <main>
+    <div class="container">{% block content %}{% endblock %}</div>
+  </main>
+  <footer>
+    <p>&copy; 2024 Blablathon - VYB</p>
+    {% block footer %}{% endblock %}
+  </footer>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="{% static 'js/custom.js' %}"></script>
+</body>
+</html>

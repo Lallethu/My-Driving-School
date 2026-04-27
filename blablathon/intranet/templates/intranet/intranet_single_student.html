@@ -1,0 +1,123 @@
+{% extends "layout.html" %}
+
+{% comment %} 
+  This template is used to display the "Single Student" page of the targeted user.
+  It is a simple page that displays the user's profile.
+  It is only accessible to admin, secretary and instructor.
+  It extends the "layout.html" template.
+{% endcomment %}
+
+
+{% block title %}Profil de {{ student.profile.user.username }}{% endblock %}
+{% block is_active_intranet_single_student %}active{% endblock %}
+
+{% block content %}
+  <h1>Voici les informations de l'étudiant {{ student.profile.user.username }} :</h1>
+  <div class="profile">
+
+    <table>
+      <tr>
+        <th>Adresse</th>
+        <th>Ville</th>
+        <th>Code postal</th>
+        <th>Pays</th>
+        <th>Date de naissance</th>
+      </tr>
+      <tr>
+        <td>{{ student.profile.address }}</td>
+        <td>{{ student.profile.city }}</td>
+        <td>{{ student.profile.postal_code }}</td>
+        <td>{{ student.profile.country }}</td>
+        <td>{{ student.profile.birth_date }}</td>
+      </tr>
+    </table>
+    
+    {% if student.is_accepted %}
+    <p>Statut : accepté(e)</p>
+    {% elif student.is_rejected %}
+    <p>Statut : refusé(e)</p>
+    {% else %}
+    <p>Statut : en attente</p>
+    {% endif %}
+    
+    {% if not student.is_accepted and not student.is_rejected %}
+    <div>
+      <form action="{% url 'intranet:intranet_single_student' student.id %}" method="post">
+        {% csrf_token %}
+        <label for="accept">Accepter</label>
+      <input type="radio" name="status" value="accept" id="accept">
+      <label for="reject">Refuser</label>
+      <input type="radio" name="status" value="reject" id="reject">
+      <input type="submit" value="Valider">
+    </form>
+  </div>
+  {% endif %}
+  
+  {% if student.forfait %}
+  <h2>Forfait de l'étudiant</h2>
+  &nbsp;
+  <table class="table-draggable">
+    <tr>
+      <th>Forfait</th>
+      <th>Prix</th>
+      <th>Nombre d'heures</br>(que le forfait offre)</th>
+      <th>Heures restantes</th>
+    </tr>
+    <tr>
+      <td>{{ student.forfait }}</td>
+      <td>{{ student.forfait.price }}€</td>
+      <td>{{ student.forfait.number_of_hours }}</td>
+      <td>{{ student.hours_left }}</td>
+    </tr>
+  </table>
+  &nbsp;
+  {% endif %}
+  
+  {% if not student.is_accepted %}
+  <p> demande d'acceptation en attente</p>
+  {% endif %}
+  
+  {% if appointments %}
+  <h2>Les rendez-vous de l'étudiant {{ student.profile.user.username }}</h2>
+  
+  <table>
+    <tr>
+      <th>Nom</th>
+      <th>Date de début</th>
+      <th>Date de fin</th>
+      <th>Statut</th>
+      <th>Lieu</th>
+      <th>Tributaire</th>
+    </tr>
+    {% for appointment in appointments %}
+    <tr>
+      <td>{{ appointment.name }}</td>
+      <td>{{ appointment.start_date }}</td>
+      <td>{{ appointment.end_date }}</td>
+      <td>
+        {% if appointment.is_accepted %}
+        accepté
+        {% elif appointment.is_refused %}
+        refusé
+        {% else %}
+        en attente
+        {% endif %}
+      </td>
+      <td>{{ appointment.location }}</td>
+      {% if appointment.instructor %}
+      <td>{{ appointment.instructor }}</td>
+      {% else %}
+      <td>{{ appointment.secretary }}</td>
+      {% endif %}
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+  <div>
+    &nbsp;
+    <p><a href="{% url 'intranet:intranet_students' %}">Retour à la liste des étudiants</a></p>
+    &nbsp;
+  </div>
+</div>
+  {% endblock %}
+  

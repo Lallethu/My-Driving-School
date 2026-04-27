@@ -1,0 +1,81 @@
+{% extends "layout.html" %}
+
+{% comment %} 
+  This template is used to display the "Single Instructor" page of the targeted user.
+  It is a simple page that displays the instructor's profile.
+  It is only accessible to admin and secretary.
+  It extends the "layout.html" template.
+{% endcomment %}
+
+
+{% block title %}Profil de {{ instructor.profile.user.username }}{% endblock %}
+{% block is_active_intranet_single_instructor %}active{% endblock %}
+
+{% block content %}
+  {% if user.profile.is_admin or user.profile.is_secretary and not student.is_accepted and not student.is_rejected %}
+  <h1>Voici les informations de l'instructeur {{ instructor.profile.user.username }} :</h1>
+  <div class="profile-instructor">
+    <table>
+      <tr>
+      <th>Adresse</th>
+      <th>Ville</th>
+      <th>Code postal</th>
+      <th>Pays</th>
+      <th>Date de naissance</th>
+    </tr>
+    <tr>
+      <td>{{ instructor.profile.address }}</td>
+      <td>{{ instructor.profile.city }}</td>
+      <td>{{ instructor.profile.postal_code }}</td>
+      <td>{{ instructor.profile.country }}</td>
+      <td>{{ instructor.profile.birth_date }}</td>
+    </tr>
+  </table>
+  
+  {% if appointments %}
+  <h2>Les rendez-vous de l'instructeur {{ instructor.profile.user.username }}</h2>
+  
+  <table>
+    <tr>
+      <th>Nom</th>
+      <th>Date de début</th>
+      <th>Date de fin</th>
+      <th>Statut</th>
+      <th>Lieu</th>
+      <th>Tributaire</th>
+    </tr>
+    {% for appointment in appointments %}
+    <tr>
+      <td>{{ appointment.name }}</td>
+      <td>{{ appointment.start_date }}</td>
+      <td>{{ appointment.end_date }}</td>
+      <td>
+        {% if appointment.is_accepted %}
+        accepté
+        {% elif appointment.is_refused %}
+        refusé
+        {% else %}
+        en attente
+        {% endif %}
+      </td>
+      <td>{{ appointment.location }}</td>
+      {% if appointment.student %}
+      <td>{{ appointment.student }}</td>
+      {% endif %}
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <h3>Pas de RDV en vue pour le moment (chomeur)</h3>
+  {% endif %}
+  <div>
+    &nbsp;
+    <p><a href="{% url 'intranet:intranet_instructors' %}">Retour à la liste des instructeurs</a></p>
+    &nbsp;
+  </div>
+</div>
+  {% else %}
+  <p>Vous n'avez pas les droits pour accéder à cette page.</p>
+  {% endif %}
+  {% endblock %}
+  

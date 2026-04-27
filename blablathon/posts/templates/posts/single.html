@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+
+{% block title %}{{post.title}}{% endblock %}
+
+{% block content %}
+  <h1>{{post.title}}</h1>
+
+  <div class="post">
+
+    <div class="card">
+
+      <p>{{post.body}}</p>
+      <small>{{post.created_at}}</small>
+      
+      <img src="{{post.banner.url}}" alt="{{post.title}}">
+    </div>
+    
+    <a href="{% url 'intranet:posts:posts_list' %}">Retour à la liste des posts</a>
+  </div>
+{% endblock %}
